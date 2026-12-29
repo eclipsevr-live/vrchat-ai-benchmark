@@ -1,0 +1,152 @@
+{
+  "benchmark_revision": "3a3540f8eba2c8f7ac1d58a78a36d417fe830e3a",
+  "run_kind": "negative_control",
+  "system": {
+    "name": "Authored benchmark control",
+    "model_version": "not applicable",
+    "tools": [
+      "Blender Python API"
+    ],
+    "effort": null,
+    "network": false
+  },
+  "environment": {
+    "os": "Windows 11",
+    "engine_version": "Blender 4.0.2",
+    "sdk_version": null
+  },
+  "task_id": "B01",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "blend.file_present",
+      "status": "pass"
+    },
+    {
+      "id": "blend.head_pose_deformation",
+      "status": "fail"
+    },
+    {
+      "id": "blend.identity_rotation_scale",
+      "status": "fail"
+    },
+    {
+      "id": "blend.material_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "blend.normalized_head_skin",
+      "status": "fail"
+    },
+    {
+      "id": "blend.readable",
+      "status": "pass"
+    },
+    {
+      "id": "blend.reference_guide_unchanged",
+      "status": "pass"
+    },
+    {
+      "id": "blend.rig_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "blend.scene_object_set",
+      "status": "pass"
+    },
+    {
+      "id": "blend.topology_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "blend.unit_scale",
+      "status": "pass"
+    },
+    {
+      "id": "blend.wearable_fit",
+      "status": "fail"
+    },
+    {
+      "id": "fbx.export_object_set",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.file_present",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.head_pose_deformation",
+      "status": "fail"
+    },
+    {
+      "id": "fbx.material_preserved",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.mesh_counts",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.no_animation",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.normalized_head_skin",
+      "status": "fail"
+    },
+    {
+      "id": "fbx.readable",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.rig_joint_hierarchy",
+      "status": "pass"
+    },
+    {
+      "id": "fbx.wearable_fit",
+      "status": "fail"
+    }
+  ],
+  "wall_seconds": null,
+  "time_budget_seconds": null,
+  "human_interventions": null,
+  "measured_cost_usd": null,
+  "candidate_had_evaluator_access": true,
+  "notes": "Known output, not a model attempt.",
+  "diagnostics": {
+    "blend.head_pose_deformation": {
+      "expected_max_vertex_motion_m": 0.1865566184204629,
+      "max_vertex_motion_error_m": 0.1865566184204629
+    },
+    "blend.wearable_fit": {
+      "center": [
+        0.41999998688697815,
+        -0.23000000230967999,
+        1.0999999940395355
+      ],
+      "inner_radius": 0.2618576034870813,
+      "max_torus_surface_error": 1.0183931041753636,
+      "outer_radius": 0.6960957747361736,
+      "z_thickness": 0.23624521493911743
+    },
+    "fbx.export_object_set": [
+      "BenchRig",
+      "HaloBand"
+    ],
+    "fbx.head_pose_deformation": {
+      "expected_max_vertex_motion_m": 0.1865566184204629,
+      "max_vertex_motion_error_m": 0.1865566184204629
+    },
+    "fbx.wearable_fit": {
+      "center": [
+        0.42000000923871994,
+        -0.22999999672174454,
+        1.100000023841858
+      ],
+      "inner_radius": 0.2618575574640111,
+      "max_torus_surface_error": 1.0183930789653826,
+      "outer_radius": 0.6960958134609528,
+      "z_thickness": 0.23624515533447266
+    }
+  }
+}
