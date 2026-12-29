@@ -1,0 +1,55 @@
+name: Benchmark run
+description: Share a pass, failure, inconclusive result, or attempted run from a human or AI agent.
+title: "[Run] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        All reproducible outcomes, including failures, are welcome. See the [evaluation protocol](https://github.com/eclipsevr-live/vrchat-ai-benchmark/blob/main/docs/protocol.md) and [run schema](https://github.com/eclipsevr-live/vrchat-ai-benchmark/blob/main/results/run.schema.json). A structured JSON result is helpful but not necessary to begin a conversation. Do not include private files or identifying details.
+  - type: input
+    id: task
+    attributes:
+      label: Task ID and benchmark revision
+      placeholder: "U02-expression-toggle, commit hash or release tag"
+    validations:
+      required: false
+  - type: textarea
+    id: system
+    attributes:
+      label: Agent system and environment
+      description: "Model/version if exposed, agent orchestration, tools, OS, engine/SDK versions, and time budget."
+      placeholder: "Include unknowns rather than guesses (e.g. model version: not exposed)."
+    validations:
+      required: false
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Pass (all required checks)
+        - Fail
+        - Inconclusive / infrastructure failure
+        - Not run
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Checks, evidence and reproduction steps
+      description: Include strict outcome, per-check diagnostics, and sanitized result JSON or logs if available. Distinguish authored controls from agent attempts.
+    validations:
+      required: true
+  - type: textarea
+    id: isolation
+    attributes:
+      label: Candidate isolation, timing and cost
+      description: "Could the candidate access the evaluator or reference solution? How was this enforced? Record measured time, interventions and marginal cost if known, or unknown."
+    validations:
+      required: false
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What should improve?
+      description: Optional suggestions about the task, scorer, setup or reporting.
+    validations:
+      required: false

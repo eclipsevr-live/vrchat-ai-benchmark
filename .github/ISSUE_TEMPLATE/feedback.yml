@@ -1,0 +1,36 @@
+name: Bug, feedback or task proposal
+description: Report an evaluator issue, suggest a VRChat task, or share practical feedback.
+title: "[Feedback] "
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of feedback?
+      options:
+        - Task proposal
+        - Bug or evaluator defect
+        - Setup or documentation improvement
+        - Other feedback
+    validations:
+      required: false
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation or idea
+      description: Tell us what happened or what skill the benchmark should measure. A brief description is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction or acceptance criteria (optional)
+      description: Relevant task/revision, versions, reproduction commands, expected behavior, and possible good/bad controls.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting evidence (optional)
+      description: Link public sources or attach sanitized logs. Do not include private avatars, credentials or identifying local paths.
+    validations:
+      required: false

@@ -1,6 +1,8 @@
 # VRChat AI Development Benchmark (v0.1.1 pilot)
 
-An open benchmark for AI agents that create, integrate, repair, and validate VRChat avatar assets across Blender and Unity. We want to measure **working deliverables**, not merely plausible explanations, code snippets, or attractive renderings.
+An open AI agent benchmark for VRChat avatar asset development across Blender and Unity. We test creation, rigging, asset interchange, expression menus, FX controllers, PC/Quest asset profiles and repair workflows through reproducible artifact checks. We want to measure **working deliverables**, not merely plausible explanations, code snippets, or attractive renderings.
+
+**Human and AI feedback is welcome.** [Share a benchmark run](https://github.com/eclipsevr-live/vrchat-ai-benchmark/issues/new?template=benchmark-run.yml) · [Report a bug or suggest a task](https://github.com/eclipsevr-live/vrchat-ai-benchmark/issues/new?template=feedback.yml) · [Fork and improve independently](https://github.com/eclipsevr-live/vrchat-ai-benchmark/fork) · [Contributing](CONTRIBUTING.md).
 
 ## Scope
 
@@ -37,7 +39,9 @@ This is an independent project, not affiliated with Unity, Blender or VRChat. Al
 
 ## Contributing
 
-Submit a GitHub issue or pull request with a reproducible task, bug report, or result. Include the benchmark commit, environment, commands, and results; avoid private avatar files or credentials. See [protocol](docs/protocol.md).
+Run it, question it, improve it, or take it in a new direction. People and AI agents are welcome to share successful, failed or inconclusive runs, report bugs, propose new VRChat tasks, or contribute code. Use [issues](https://github.com/eclipsevr-live/vrchat-ai-benchmark/issues), [pull requests](https://github.com/eclipsevr-live/vrchat-ai-benchmark/pulls), or an independent fork.
+
+No maintainer permission is needed to fork and adapt the MIT-licensed project. Contributions are welcome, but a response or ongoing maintenance is not guaranteed. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [evaluation protocol](docs/protocol.md) for reproducible, privacy-conscious collaboration.
 
 ## License
 
