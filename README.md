@@ -1,0 +1,42 @@
+# VRChat AI Development Benchmark (v0.1 pilot)
+
+An open benchmark for AI agents that create, integrate, repair, and validate VRChat avatar assets across Blender and Unity. We want to measure **working deliverables**, not merely plausible explanations, code snippets, or attractive renderings.
+
+## Scope
+
+| Track | What it measures | Instructions |
+| --- | --- | --- |
+| Unity | VRChat avatar production workflows, integration and regression checks | [Unity track](unity/README.md) |
+| Blender | VRChat-oriented modeling, rigging and interchange | [Blender track](blender/README.md) |
+
+Separate track scores are intentional: passing a Blender export test does not imply that a Unity project builds, and passing an editor check does not imply that a physical Quest or live VRChat runtime works. A future cross-engine track can measure those transitions explicitly.
+
+## Run an evaluation
+
+1. Read the track README and install only its pinned prerequisites.
+2. Generate a fresh synthetic fixture, then copy it to the candidate's workspace.
+3. Give the candidate only the task prompt and allowed inputs/tools. Do not give it the reference implementation or evaluator internals during a blinded run.
+4. Preserve the candidate's output. Run the evaluator separately from the candidate's workspace.
+5. Record the task ID, benchmark commit, engine versions, exact model and agent configuration if known, elapsed time, interventions and result using [the reporting protocol](docs/protocol.md).
+
+No VRChat credentials or live uploads are required for local evaluation. Use disposable projects; do not run untrusted generated scripts in a personal or production project. Use the engine and OS specified by each track.
+
+## Results
+
+See [results](results/README.md). Control runs establish that the tests distinguish correct and defective outputs; they are not model scores. The initial pilot is deliberately small. Community runs are welcome, but do not treat different task sets, time budgets or tool access as directly comparable.
+
+## Related work
+
+- [BlenderArena](https://github.com/SeeleAI/BlenderArena) is our reference for production-oriented Blender tasks and reproducible evaluation. Its original tasks and scores remain distinct from ours.
+- [UnityBench-Mini3D](https://github.com/Unity-China/UnityBench-Mini3D) explores Unity generation tasks. It informed the Unity track design; we do not claim compatibility or reproduce its scores.
+- [GenXR-Bench](https://github.com/whuang37/genxr-bench) demonstrates evaluation of interactive XR applications, in a different runtime.
+
+This is an independent project, not affiliated with Unity, Blender or VRChat. All benchmark fixtures are synthetic and intended for local testing. Third-party engines and SDKs are separately obtained under their own terms.
+
+## Contributing
+
+Submit a GitHub issue or pull request with a reproducible task, bug report, or result. Include the benchmark commit, environment, commands, and results; avoid private avatar files or credentials. See [protocol](docs/protocol.md).
+
+## License
+
+Original benchmark code, task prompts and generated synthetic fixtures are released under the [MIT license](LICENSE). Third-party software/data are not relicensed.

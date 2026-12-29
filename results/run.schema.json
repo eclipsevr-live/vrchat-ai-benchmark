@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VRChat AI Development Benchmark Run",
+  "type": "object",
+  "required": [
+    "benchmark_revision",
+    "run_kind",
+    "system",
+    "environment",
+    "task_id",
+    "status",
+    "checks"
+  ],
+  "properties": {
+    "benchmark_revision": {
+      "type": "string"
+    },
+    "run_kind": {
+      "enum": [
+        "agent_attempt",
+        "positive_control",
+        "negative_control",
+        "fault_control"
+      ]
+    },
+    "system": {
+      "type": "object",
+      "required": [
+        "name",
+        "model_version",
+        "tools"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "model_version": {
+          "type": "string"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "effort": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "network": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "os",
+        "engine_version"
+      ],
+      "properties": {
+        "os": {
+          "type": "string"
+        },
+        "engine_version": {
+          "type": "string"
+        },
+        "sdk_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive",
+        "not_run"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "inconclusive"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "wall_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "time_budget_seconds": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "human_interventions": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "measured_cost_usd": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "candidate_had_evaluator_access": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

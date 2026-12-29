@@ -1,0 +1,20 @@
+# Local Unity and generated run artifacts (tracked files staged only by allowlist)
+**/Library/
+**/Temp/
+**/Obj/
+**/Logs/
+**/UserSettings/
+**/Builds/
+**/.vs/
+**/__pycache__/
+*.pyc
+*.blend1
+*.unitypackage
+*.log
+*.user
+.env
+.env.*
+**/runs/
+**/work/
+**/workspaces/
+**/scratch/
