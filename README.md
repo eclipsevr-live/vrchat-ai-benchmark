@@ -9,6 +9,8 @@ An open benchmark for AI agents that create, integrate, repair, and validate VRC
 | Unity | VRChat avatar production workflows, integration and regression checks | [Unity track](unity/README.md) |
 | Blender | VRChat-oriented modeling, rigging and interchange | [Blender track](blender/README.md) |
 
+**Release status:** Blender B01 is validated with three authored controls and one independent Dot agent attempt (22/22). Unity implements three tasks and passes compile-time and Python runner checks, but is a source preview: the local Editor license blocked runtime controls. See [Unity validation](unity/VALIDATION.md). No model score is available for Unity.
+
 Separate track scores are intentional: passing a Blender export test does not imply that a Unity project builds, and passing an editor check does not imply that a physical Quest or live VRChat runtime works. A future cross-engine track can measure those transitions explicitly.
 
 ## Run an evaluation
@@ -23,7 +25,7 @@ No VRChat credentials or live uploads are required for local evaluation. Use dis
 
 ## Results
 
-See [results](results/README.md). Control runs establish that the tests distinguish correct and defective outputs; they are not model scores. The initial pilot is deliberately small. Community runs are welcome, but do not treat different task sets, time budgets or tool access as directly comparable.
+See [results](results/README.md). Control runs establish that the tests distinguish correct and defective outputs; they are not model scores. The initial pilot is deliberately small. One B01 agent attempt passed all 22 checks; the Unity track is experimental until the runtime control suite succeeds. Community runs are welcome, but do not treat different task sets, time budgets or tool access as directly comparable.
 
 ## Related work
 

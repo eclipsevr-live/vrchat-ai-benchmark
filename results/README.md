@@ -1,5 +1,7 @@
 # Results
 
+Unity: no agent scores or runtime control verdicts. See [validation status](../unity/VALIDATION.md).
+
 ## First pilot: December 29, 2026
 
 | Task | System/condition | Checks | Strict task result |
