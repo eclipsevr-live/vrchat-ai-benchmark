@@ -1,6 +1,6 @@
-# VRChat AI Benchmark - Unity track (v0.1 source preview)
+# VRChat AI Benchmark - Unity track (v0.1 editor-validated pilot)
 
-**Status: experimental. C# compiled against the pinned Unity/SDK reference assemblies, but the local Editor license prevented running controls. See [VALIDATION.md](VALIDATION.md). No Unity model scores yet.**
+**Status: all nine authored runtime controls behaved as expected in the pinned Unity Editor: three positive passes and six negative/fault failures. See [VALIDATION.md](VALIDATION.md) and [results](../results/README.md).**
 
 This is an original, small **VRChat-specific editor integration pilot**, designed from a real PC/Quest avatar production workflow. It complements BlenderArena rather than claiming to reproduce it. The Unity track uses the pinned Unity 2022.3.22f1 Editor and actual VRChat Avatars SDK 3.10.5. All fixtures are generated from original primitive geometry and explicit SDK configuration; no commercial avatars or store products are included.
 

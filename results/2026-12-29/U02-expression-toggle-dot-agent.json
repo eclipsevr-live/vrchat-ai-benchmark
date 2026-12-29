@@ -1,0 +1,75 @@
+{
+  "benchmark_revision": "574f9f55f9f3a065bf8721dcaa2263c57cf713d6",
+  "run_kind": "agent_attempt",
+  "system": {
+    "name": "ChatGPT Dot (delegated candidate agent)",
+    "model_version": "not exposed",
+    "tools": [
+      "PowerShell",
+      "Python standard library",
+      "Unity 2022.3.22f1 batch Editor verification"
+    ],
+    "effort": null,
+    "network": false
+  },
+  "environment": {
+    "os": "Windows 11",
+    "engine_version": "2022.3.22f1",
+    "sdk_version": "3.10.5"
+  },
+  "task_id": "U02-expression-toggle",
+  "status": "pass",
+  "checks": [
+    {
+      "id": "avatar-prefab",
+      "status": "pass",
+      "detail": "Avatar.prefab imports"
+    },
+    {
+      "id": "preserve-avatar",
+      "status": "pass",
+      "detail": "Descriptor, skeleton, geometry, badge and references preserved"
+    },
+    {
+      "id": "renderables",
+      "status": "pass",
+      "detail": "Two unique effect renderables remain"
+    },
+    {
+      "id": "parameter-schema",
+      "status": "pass",
+      "detail": "Ordered, unique synced bools; Beacon on/saved, Spark off/not saved"
+    },
+    {
+      "id": "menu-wiring",
+      "status": "pass",
+      "detail": "Two ordered VRChat controls reference corresponding bools"
+    },
+    {
+      "id": "fx-beacon",
+      "status": "pass",
+      "detail": "Beacon state machine & exact active-state clip bindings preserved"
+    },
+    {
+      "id": "fx-spark",
+      "status": "pass",
+      "detail": "New state machine & exact active-state clip bindings"
+    },
+    {
+      "id": "no-conflicting-fx",
+      "status": "pass",
+      "detail": "Two independent FX parameters/layers; no conflicting extra layers"
+    },
+    {
+      "id": "clip-behavior",
+      "status": "pass",
+      "detail": "Sample actual clips: independently turn both off/on, preserve badge"
+    }
+  ],
+  "wall_seconds": null,
+  "time_budget_seconds": 480,
+  "human_interventions": 0,
+  "measured_cost_usd": null,
+  "candidate_had_evaluator_access": false,
+  "notes": "Single agent-system attempt. Candidate reported estimated elapsed time 2m45s; elapsed time was not independently measured. Isolation was by instruction (not sandbox-enforced): the candidate was given only the starter workspace and task prompt, did not use the evaluator or gold fixtures, and did no network research. No paid API calls initiated; marginal cost unknown. The separate trusted scorer imported only Assets/Work in a fresh Unity project, exited 0, and took 63.5 s including import; this is not candidate latency. Scope: editor asset integration and actual animation clip sampling, not VRChat in-client or physical Quest operation."
+}

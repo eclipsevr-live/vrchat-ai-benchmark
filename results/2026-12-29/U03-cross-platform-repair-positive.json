@@ -1,0 +1,135 @@
+{
+  "benchmark_revision": "574f9f55f9f3a065bf8721dcaa2263c57cf713d6",
+  "run_kind": "positive_control",
+  "system": {
+    "name": "Authored positive control",
+    "model_version": "not applicable (authored control)",
+    "tools": [
+      "Unity CLI",
+      "Unity 2022.3.22f1 Editor batchmode",
+      "VRChat Avatars SDK 3.10.5"
+    ],
+    "effort": null,
+    "network": null
+  },
+  "environment": {
+    "os": "Windows 11",
+    "engine_version": "2022.3.22f1",
+    "sdk_version": "3.10.5"
+  },
+  "task_id": "U03-cross-platform-repair",
+  "status": "pass",
+  "checks": [
+    {
+      "id": "two-prefabs",
+      "status": "pass",
+      "detail": "Separate PC and Quest prefabs import"
+    },
+    {
+      "id": "pc-preserve-avatar",
+      "status": "pass",
+      "detail": "Descriptor, skeleton, geometry, badge and references preserved"
+    },
+    {
+      "id": "pc-renderables",
+      "status": "pass",
+      "detail": "Two unique effect renderables remain"
+    },
+    {
+      "id": "pc-parameter-schema",
+      "status": "pass",
+      "detail": "Ordered, unique synced bools; Beacon on/saved, Glow off/not saved"
+    },
+    {
+      "id": "pc-menu-wiring",
+      "status": "pass",
+      "detail": "Two ordered VRChat controls reference corresponding bools"
+    },
+    {
+      "id": "pc-fx-beacon",
+      "status": "pass",
+      "detail": "Beacon state machine & exact active-state clip bindings preserved"
+    },
+    {
+      "id": "pc-fx-glow",
+      "status": "pass",
+      "detail": "New state machine & exact active-state clip bindings"
+    },
+    {
+      "id": "pc-no-conflicting-fx",
+      "status": "pass",
+      "detail": "Two independent FX parameters/layers; no conflicting extra layers"
+    },
+    {
+      "id": "pc-clip-behavior",
+      "status": "pass",
+      "detail": "Sample actual clips: independently turn both off/on, preserve badge"
+    },
+    {
+      "id": "quest-preserve-avatar",
+      "status": "pass",
+      "detail": "Descriptor, skeleton, geometry, badge and references preserved"
+    },
+    {
+      "id": "quest-renderables",
+      "status": "pass",
+      "detail": "Two unique effect renderables remain"
+    },
+    {
+      "id": "quest-parameter-schema",
+      "status": "pass",
+      "detail": "Ordered, unique synced bools; Beacon on/saved, Glow off/not saved"
+    },
+    {
+      "id": "quest-menu-wiring",
+      "status": "pass",
+      "detail": "Two ordered VRChat controls reference corresponding bools"
+    },
+    {
+      "id": "quest-fx-beacon",
+      "status": "pass",
+      "detail": "Beacon state machine & exact active-state clip bindings preserved"
+    },
+    {
+      "id": "quest-fx-glow",
+      "status": "pass",
+      "detail": "New state machine & exact active-state clip bindings"
+    },
+    {
+      "id": "quest-no-conflicting-fx",
+      "status": "pass",
+      "detail": "Two independent FX parameters/layers; no conflicting extra layers"
+    },
+    {
+      "id": "quest-clip-behavior",
+      "status": "pass",
+      "detail": "Sample actual clips: independently turn both off/on, preserve badge"
+    },
+    {
+      "id": "pc-shader",
+      "status": "pass",
+      "detail": "PC profile retains Standard materials"
+    },
+    {
+      "id": "quest-shader",
+      "status": "pass",
+      "detail": "All Quest renderables use pinned VRChat Mobile Toon Standard"
+    },
+    {
+      "id": "glow-color-preserved",
+      "status": "pass",
+      "detail": "Glow accent color preserved"
+    },
+    {
+      "id": "cross-profile-parameter-parity",
+      "status": "pass",
+      "detail": "Parameter order/type/default/sync/saved parity"
+    }
+  ],
+  "wall_seconds": null,
+  "time_budget_seconds": null,
+  "human_interventions": 0,
+  "measured_cost_usd": null,
+  "candidate_had_evaluator_access": null,
+  "notes": "Authored control, not an AI model score. All nine controls ran in one fresh Unity Editor process (74.9 s including first import). Individual elapsed time was not measured. Scope: deterministic editor asset checks; not offline SDK bundle, upload, physical Quest or in-client validation."
+}

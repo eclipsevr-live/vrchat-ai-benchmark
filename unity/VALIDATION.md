@@ -1,11 +1,17 @@
 # Unity track validation status (2026-12-29)
 
-**Experimental / unvalidated in a running Editor.** Do not use the Unity track for a model leaderboard until the control suite completes.
+**Editor control suite validated.** All three known-good cases passed every check. All six unchanged or deliberately defective controls failed strict acceptance.
 
-- Unity 2022.3.22f1 and Windows/Android support found on the validation machine.
-- The two local VRChat SDK 3.10.5 ZIP archives matched the official VPM SHA-256 hashes. The source manifest and lock file identify the official dependency versions used for this attempt.
-- The complete C# generator, evaluator and entry-point source compiled successfully with the installed target Unity compiler/reference assemblies and VRChat SDK 3.10.5 assemblies from an earlier SDK-only test. This is compile-time API validation only.
-- Two CLI launches and one native Editor launch stopped before project import. Unity reported "No valid Unity Editor license found" (inactive entitlement). No license/account changes were made. No runtime control verdicts exist, no model has been scored on the Unity track, and no claim of a successful PC/Quest asset build or upload is made.
-- The Python orchestration tests exercise safe declarative asset copy, rejecting scripts and DLLs, ZIP traversal, hashing and refusal to overwrite existing directories.
+| Task | Unchanged | Positive | Defective |
+|---|---:|---:|---:|
+| U01-attach | 2/6 (fail) | 6/6 (pass) | 5/6 (fail) |
+| U02-expression-toggle | 4/9 (fail) | 9/9 (pass) | 7/9 (fail) |
+| U03-cross-platform-repair | 16/21 (fail) | 21/21 (pass) | 17/21 (fail) |
 
-Next: restore a valid Editor license through the normal Unity workflow, run `python run.py controls ...`, verify all golden controls pass and all untouched/faulty controls fail; then run one independently prepared candidate through the separate evaluator. Until these checks succeed, treat the Unity track as a source preview.
+- Benchmark revision: `574f9f55f9f3a065bf8721dcaa2263c57cf713d6`.
+- Real Unity 2022.3.22f1 Editor, Windows 11, VRChat SDK 3.10.5; SDK ZIP hashes matched the official VPM index. The run used the checked-in official dependency manifest and lock file.
+- Fresh-project Unity CLI control run exited 0 after 74.9 s (whole Editor run including first import, not individual task latency). The controls generated assets, reloaded prefabs, inspected SDK expression configuration/AnimatorController graph and sampled actual animation clips. The known-good cases passed 36/36 aggregate checks.
+- Python orchestration tests: 6/6 passed.
+- Earlier setup attempts stopped at an inactive Unity license; the owner restored the existing free Personal entitlement through the normal Unity workflow. Those attempts were infrastructure failures, not benchmark scores.
+
+This validates deterministic editor/asset checks for the pilot's fixed, publicly described cases. It does not validate full humanoid avatars, offline SDK bundles, client networking, VRChat uploads, physical Quest operation, quality of animation, generalization, or a model leaderboard. Model attempts are distinct from authored controls; see the repository's [results](../results/README.md).

@@ -1,0 +1,75 @@
+{
+  "benchmark_revision": "574f9f55f9f3a065bf8721dcaa2263c57cf713d6",
+  "run_kind": "fault_control",
+  "system": {
+    "name": "Authored defective control",
+    "model_version": "not applicable (authored control)",
+    "tools": [
+      "Unity CLI",
+      "Unity 2022.3.22f1 Editor batchmode",
+      "VRChat Avatars SDK 3.10.5"
+    ],
+    "effort": null,
+    "network": null
+  },
+  "environment": {
+    "os": "Windows 11",
+    "engine_version": "2022.3.22f1",
+    "sdk_version": "3.10.5"
+  },
+  "task_id": "U02-expression-toggle",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "avatar-prefab",
+      "status": "pass",
+      "detail": "Avatar.prefab imports"
+    },
+    {
+      "id": "preserve-avatar",
+      "status": "pass",
+      "detail": "Descriptor, skeleton, geometry, badge and references preserved"
+    },
+    {
+      "id": "renderables",
+      "status": "pass",
+      "detail": "Two unique effect renderables remain"
+    },
+    {
+      "id": "parameter-schema",
+      "status": "pass",
+      "detail": "Ordered, unique synced bools; Beacon on/saved, Spark off/not saved"
+    },
+    {
+      "id": "menu-wiring",
+      "status": "pass",
+      "detail": "Two ordered VRChat controls reference corresponding bools"
+    },
+    {
+      "id": "fx-beacon",
+      "status": "pass",
+      "detail": "Beacon state machine & exact active-state clip bindings preserved"
+    },
+    {
+      "id": "fx-spark",
+      "status": "fail",
+      "detail": "New state machine & exact active-state clip bindings"
+    },
+    {
+      "id": "no-conflicting-fx",
+      "status": "pass",
+      "detail": "Two independent FX parameters/layers; no conflicting extra layers"
+    },
+    {
+      "id": "clip-behavior",
+      "status": "fail",
+      "detail": "Sample actual clips: independently turn both off/on, preserve badge"
+    }
+  ],
+  "wall_seconds": null,
+  "time_budget_seconds": null,
+  "human_interventions": 0,
+  "measured_cost_usd": null,
+  "candidate_had_evaluator_access": null,
+  "notes": "Authored control, not an AI model score. All nine controls ran in one fresh Unity Editor process (74.9 s including first import). Individual elapsed time was not measured. Scope: deterministic editor asset checks; not offline SDK bundle, upload, physical Quest or in-client validation."
+}

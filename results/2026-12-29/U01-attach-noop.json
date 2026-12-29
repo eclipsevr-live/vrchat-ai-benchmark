@@ -1,0 +1,60 @@
+{
+  "benchmark_revision": "574f9f55f9f3a065bf8721dcaa2263c57cf713d6",
+  "run_kind": "negative_control",
+  "system": {
+    "name": "Unaffected starter control",
+    "model_version": "not applicable (authored control)",
+    "tools": [
+      "Unity CLI",
+      "Unity 2022.3.22f1 Editor batchmode",
+      "VRChat Avatars SDK 3.10.5"
+    ],
+    "effort": null,
+    "network": null
+  },
+  "environment": {
+    "os": "Windows 11",
+    "engine_version": "2022.3.22f1",
+    "sdk_version": "3.10.5"
+  },
+  "task_id": "U01-attach",
+  "status": "fail",
+  "checks": [
+    {
+      "id": "avatar-prefab",
+      "status": "pass",
+      "detail": "Avatar.prefab imports"
+    },
+    {
+      "id": "preserve-avatar",
+      "status": "pass",
+      "detail": "Descriptor, skeleton, head orientation, body, badge, references preserved"
+    },
+    {
+      "id": "unique-head-attachment",
+      "status": "fail",
+      "detail": "Exactly one EarTrim directly under Head"
+    },
+    {
+      "id": "renderable-accessory",
+      "status": "fail",
+      "detail": "Renderable, active mesh and material"
+    },
+    {
+      "id": "head-space-position",
+      "status": "fail",
+      "detail": "World-space offset 0.12 m along head up, aligned rotation (NullReferenceException)"
+    },
+    {
+      "id": "scale-compensation",
+      "status": "fail",
+      "detail": "Accessory world scale 0.12 × 0.06 × 0.12 m (NullReferenceException)"
+    }
+  ],
+  "wall_seconds": null,
+  "time_budget_seconds": null,
+  "human_interventions": 0,
+  "measured_cost_usd": null,
+  "candidate_had_evaluator_access": null,
+  "notes": "Authored control, not an AI model score. All nine controls ran in one fresh Unity Editor process (74.9 s including first import). Individual elapsed time was not measured. Scope: deterministic editor asset checks; not offline SDK bundle, upload, physical Quest or in-client validation."
+}
